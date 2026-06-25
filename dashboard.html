@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Console Dashboard - ReviewShield AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              primary: '#6366F1',
+              secondary: '#3B82F6',
+              accent: '#8B5CF6',
+              text: '#0F172A',
+              muted: '#64748B',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Chart.js for Dashboard Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-brand-border/60 flex flex-col justify-between transition-transform -translate-x-full lg:translate-x-0">
+    <div>
+      <!-- Sidebar Header -->
+      <div class="h-16 flex items-center px-6 border-b border-brand-border/40">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-brand-primary to-brand-accent text-white shadow-sm">
+            <svg class="h-5 w-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-lg text-brand-text">ReviewShield<span class="text-brand-primary">AI</span></span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1.5">
+        <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-brand-primary border border-brand-primary/5 transition-all">
+          <svg class="w-5 h-5 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
+          Dashboard
+        </a>
+        <a href="analysis.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-muted hover:bg-slate-50 hover:text-brand-text transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2"></path></svg>
+          Product Analysis
+        </a>
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-brand-muted hover:bg-slate-50 hover:text-brand-text transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Settings
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom User Profile Card -->
+    <div class="p-4 border-t border-brand-border/40">
+      <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 border border-slate-100">
+        <div class="h-10 w-10 rounded-full bg-brand-primary text-white font-display font-bold flex items-center justify-center user-initials-display">A</div>
+        <div class="min-w-0 flex-1">
+          <h4 class="text-xs font-bold text-slate-800 truncate user-name-display">Alex Mercer</h4>
+          <p class="text-[10px] text-brand-muted truncate user-email-display">alex@university.edu</p>
+        </div>
+        <button class="logout-action text-brand-muted hover:text-brand-text transition-colors" title="Logout">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Canvas -->
+  <div class="flex-1 flex flex-col lg:pl-64 min-w-0">
+    
+    <!-- Topbar -->
+    <header class="h-16 bg-white border-b border-brand-border/40 flex items-center justify-between px-6 sticky top-0 z-30">
+      <!-- Search and Menu Toggle -->
+      <div class="flex items-center gap-4 flex-1 max-w-lg">
+        <button id="sidebar-toggle" class="lg:hidden text-brand-muted hover:text-brand-text transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <svg class="absolute left-3.5 top-3 w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input 
+            type="text" 
+            placeholder="Search verified products or reports..." 
+            class="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-brand-border/80 focus-ring transition-all bg-brand-bg/50"
+          >
+        </div>
+      </div>
+
+      <!-- Header actions (Notifications & Profile Menu) -->
+      <div class="flex items-center gap-4">
+        <!-- Notification Dropdown -->
+        <div class="relative">
+          <button id="notifications-button" class="relative p-2 rounded-xl border border-brand-border/60 hover:bg-slate-50 transition-colors text-brand-muted hover:text-brand-text">
+            <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-500"></span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+          </button>
+          <!-- Notification Dropdown Card -->
+          <div id="notifications-dropdown" class="absolute right-0 mt-2 w-80 bg-white border border-brand-border rounded-2xl shadow-xl py-2 hidden animate-fade-in z-50">
+            <div class="px-4 py-2 border-b border-brand-border/40 flex justify-between items-center">
+              <span class="font-bold text-xs text-slate-800">Notifications</span>
+              <span class="text-[10px] text-brand-primary font-bold">Mark all read</span>
+            </div>
+            <div class="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+              <a href="#" class="px-4 py-3 block hover:bg-slate-50 transition-colors">
+                <p class="text-xs text-slate-800 font-semibold">New product analysis completed</p>
+                <p class="text-[10px] text-brand-muted mt-0.5">Sony WH-1000XM5 report is now ready to view.</p>
+              </a>
+              <a href="#" class="px-4 py-3 block hover:bg-slate-50 transition-colors">
+                <p class="text-xs text-slate-800 font-semibold">Fake review warning alert</p>
+                <p class="text-[10px] text-brand-muted mt-0.5">boAt Airdopes review logs contain suspicious bot patterns.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Button -->
+        <div class="relative">
+          <button id="profile-menu-button" class="h-9 w-9 rounded-xl bg-indigo-50 border border-brand-border flex items-center justify-center font-display font-bold text-sm text-brand-primary hover:bg-indigo-100 transition-colors user-initials-display">
+            A
+          </button>
+          <!-- Profile Dropdown Card -->
+          <div id="profile-dropdown" class="absolute right-0 mt-2 w-56 bg-white border border-brand-border rounded-2xl shadow-xl py-2 hidden animate-fade-in z-50">
+            <div class="px-4 py-3 border-b border-brand-border/40">
+              <p class="text-xs font-bold text-slate-800 user-name-display">Alex Mercer</p>
+              <p class="text-[10px] text-brand-muted truncate user-email-display">alex@university.edu</p>
+            </div>
+            <div class="py-1">
+              <a href="settings.html" class="px-4 py-2 block text-xs hover:bg-slate-50 text-slate-700 transition-colors">Profile Settings</a>
+              <a href="#" class="logout-action px-4 py-2 block text-xs hover:bg-rose-50 text-rose-600 transition-colors">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 space-y-6 overflow-y-auto">
+      
+      <!-- Welcome Header -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-brand-text">Console Dashboard</h2>
+          <p class="text-sm text-brand-muted">Welcome back, <span class="font-semibold text-slate-700 user-name-display">Abhishek Sharma</span>. Here is today's overview.</p>
+        </div>
+        <a href="analysis.html" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-accent transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          New Analysis
+        </a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Total Scanned</span>
+            <span class="font-display font-extrabold text-3xl text-slate-800 mt-1 block">248</span>
+          </div>
+          <div class="h-11 w-11 rounded-xl bg-indigo-50 flex items-center justify-center text-brand-primary border border-brand-primary/10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Avg Trust Score</span>
+            <span class="font-display font-extrabold text-3xl text-slate-800 mt-1 block">76<span class="text-xs text-brand-muted font-normal">/100</span></span>
+          </div>
+          <div class="h-11 w-11 rounded-xl bg-blue-50 flex items-center justify-center text-brand-secondary border border-brand-secondary/10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Flagged Products</span>
+            <span class="font-display font-extrabold text-3xl text-rose-500 mt-1 block">34</span>
+          </div>
+          <div class="h-11 w-11 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 border border-rose-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-brand-muted uppercase tracking-wider">Rec. Accuracy</span>
+            <span class="font-display font-extrabold text-3xl text-emerald-600 mt-1 block">89%</span>
+          </div>
+          <div class="h-11 w-11 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 border border-emerald-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: Trust Score Trend -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-800">Trust Index Trends</h3>
+            <p class="text-xs text-brand-muted">Aggregated average trust scores over the last 6 months</p>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Category Breakdown -->
+        <div class="p-6 bg-white rounded-2xl border border-brand-border/60 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-800">Analyses by Category</h3>
+            <p class="text-xs text-brand-muted">Distribution of evaluated listings by e-commerce sector</p>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Table Container -->
+      <div class="bg-white rounded-2xl border border-brand-border/60 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-brand-border/40">
+          <h3 class="font-display font-bold text-base text-slate-800">Recent Scanned Products</h3>
+          <p class="text-xs text-brand-muted">Evaluate details or re-run assessments from your logs</p>
+        </div>
+        <div class="overflow-x-auto w-full">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-brand-border/40 text-[10px] uppercase font-bold text-brand-muted tracking-wider">
+                <th class="px-6 py-3.5">Product Name</th>
+                <th class="px-6 py-3.5">Date Scanned</th>
+                <th class="px-6 py-3.5">Trust Score</th>
+                <th class="px-6 py-3.5">AI Status</th>
+                <th class="px-6 py-3.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recent-analyses-tbody">
+              <!-- Populated dynamically by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReviewShield AI - Analyze Products, Detect Fake Reviews</title>
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              primary: '#6366F1',
+              secondary: '#3B82F6',
+              accent: '#8B5CF6',
+              text: '#0F172A',
+              muted: '#64748B',
+              border: '#E2E8F0'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Chart.js for Mockup -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 border-b border-brand-border/60 bg-white/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent text-white shadow-md shadow-brand-primary/20">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-brand-text">ReviewShield<span class="text-brand-primary">AI</span></span>
+        </a>
+
+        <!-- Links (Desktop) -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">Features</a>
+          <a href="#how-it-works" class="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">How It Works</a>
+          <a href="about.html" class="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">About</a>
+          <a href="dashboard.html" class="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">Dashboard</a>
+        </div>
+
+        <!-- Auth Actions -->
+        <div class="flex items-center gap-4">
+          <a href="login.html" class="text-sm font-medium text-brand-muted hover:text-brand-text transition-colors">Login</a>
+          <a href="register.html" class="inline-flex items-center justify-center rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-accent transition-all hover:shadow-md">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-20 md:py-32 overflow-hidden bg-gradient-to-b from-indigo-50/40 via-white to-brand-bg">
+    <!-- Floating blurred bubbles for premium SaaS aesthetic -->
+    <div class="absolute top-24 left-1/4 -z-10 h-72 w-72 rounded-full bg-brand-primary/10 blur-[100px] animate-float"></div>
+    <div class="absolute top-48 right-1/4 -z-10 h-80 w-80 rounded-full bg-brand-secondary/10 blur-[120px] animate-float-delayed"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-6 animate-fade-in">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-brand-primary border border-brand-primary/10">
+            <span class="flex h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+            College Minor Project Concept
+          </div>
+          
+          <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-tight text-brand-text">
+            AI-Powered Product <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent">Trust Analysis</span>
+          </h1>
+          
+          <p class="text-xl text-brand-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Detect fake reviews, compare real-time prices across major platforms, and make smarter buying decisions instantly with ReviewShield AI.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="analysis.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-primary/20 hover:bg-brand-accent hover:shadow-xl hover:shadow-brand-accent/20 transition-all hover:-translate-y-0.5">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              Analyze Product URL
+            </a>
+            <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-base font-semibold text-brand-text shadow-sm border border-brand-border/60 hover:bg-slate-50 transition-all">
+              Watch Demo
+              <svg class="h-5 w-5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Mockup (Stripe/Linear styled widget dashboard) -->
+        <div class="lg:col-span-6 relative animate-fade-in-delayed">
+          <div class="relative mx-auto max-w-[500px] lg:max-w-none rounded-2xl border border-brand-border/80 bg-white p-6 shadow-2xl shadow-indigo-100">
+            <!-- Mockup Window Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-brand-border/40 mb-6">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+              </div>
+              <div class="text-xs text-brand-muted bg-brand-bg px-4 py-1 rounded-lg border border-brand-border/40 font-mono">reviewshield.ai/console</div>
+              <div class="w-12"></div>
+            </div>
+
+            <!-- Dashboard Mockup Content -->
+            <div class="space-y-6">
+              <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                <div>
+                  <h4 class="font-display font-bold text-lg text-brand-text">Sony WH-1000XM5</h4>
+                  <p class="text-xs text-brand-muted">https://www.amazon.in/Sony-WH-1000XM5...</p>
+                </div>
+                <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Highly Trusted</span>
+              </div>
+
+              <!-- Metrics Row -->
+              <div class="grid grid-cols-3 gap-4">
+                <div class="p-3 bg-brand-bg rounded-xl border border-brand-border/40">
+                  <span class="text-[10px] uppercase font-bold text-brand-muted tracking-wider block">Trust Score</span>
+                  <span class="font-display font-extrabold text-xl text-brand-text">88<span class="text-xs text-brand-muted font-normal">/100</span></span>
+                </div>
+                <div class="p-3 bg-brand-bg rounded-xl border border-brand-border/40">
+                  <span class="text-[10px] uppercase font-bold text-brand-muted tracking-wider block">Real Reviews</span>
+                  <span class="font-display font-extrabold text-xl text-brand-text">88%</span>
+                </div>
+                <div class="p-3 bg-brand-bg rounded-xl border border-brand-border/40">
+                  <span class="text-[10px] uppercase font-bold text-brand-muted tracking-wider block">Fake Alert</span>
+                  <span class="font-display font-extrabold text-xl text-rose-500">Low</span>
+                </div>
+              </div>
+
+              <!-- Chart and Details Widget -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-5 flex justify-center">
+                  <div class="h-28 w-28 relative">
+                    <canvas id="landing-mockup-chart" class="max-w-full"></canvas>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span class="font-display font-bold text-xl text-slate-800">88%</span>
+                      <span class="text-[9px] uppercase font-semibold text-slate-400">Genuine</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="md:col-span-7 space-y-2 text-xs">
+                  <div class="flex justify-between items-center">
+                    <span class="text-brand-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-primary"></span>Verified Purchases</span>
+                    <span class="font-bold text-slate-700">91%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-brand-primary rounded-full" style="width: 91%"></div>
+                  </div>
+                  <div class="flex justify-between items-center pt-1">
+                    <span class="text-brand-muted flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Incentivized Bot Reviews</span>
+                    <span class="font-bold text-slate-700">4%</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-rose-500 rounded-full" style="width: 4%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-brand-text">Platform Features</h2>
+        <p class="text-xl text-brand-muted">
+          Our advanced intelligence suite is designed to safeguard your e-commerce journeys and filter out deceptive reviews.
+        </p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-brand-primary border border-brand-primary/10">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">Trust Score</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Consolidates review patterns, store rating histories, and product parameters to provide a singular reliability rating out of 100.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-brand-secondary border border-brand-secondary/10">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">Fake Review Detection</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Filters out bot spammers, incentivized accounts, and recurring duplicate phrase groups that artificially inflate product scores.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-brand-accent border border-brand-accent/10">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">Sentiment Analysis</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Parses semantic customer feedback to determine precise positive, neutral, and negative metrics on critical feature sets.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-pink-50 text-pink-500 border border-pink-100">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">Price Comparison</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Queries live prices from Amazon, Flipkart, Croma, and Reliance Digital to guarantee you secure the absolute best deal.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">Product Verification</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Verifies the specifications and origin authenticity of the product listing via our global verified manufacturers registry.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="p-8 rounded-2xl border border-brand-border/60 hover-lift bg-brand-bg">
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-500 border border-amber-100">
+            <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-brand-text mb-2">AI Recommendation</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">
+            Consolidates complex reports into simple summaries so you can click buy or look for alternatives without digesting tables.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-20 bg-brand-bg relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-brand-text">How It Works</h2>
+        <p class="text-xl text-brand-muted">
+          Our backend engine processes pages of metadata in under five seconds. Here is the lifecycle of an analysis:
+        </p>
+      </div>
+
+      <!-- Timeline Block -->
+      <div class="relative">
+        <!-- Connecting Line (Horizontal on Desktop, Vertical on Mobile) -->
+        <div class="timeline-line md:hidden"></div>
+        <div class="hidden md:block timeline-line-horizontal"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-10 relative z-10">
+          <!-- Step 1 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              1
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">Paste URL</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">Provide any product link from Amazon, Flipkart or Myntra.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              2
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">Collect Reviews</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">ReviewShield crawls the page, fetching all comments.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              3
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">AI Analysis</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">NLP algorithm analyzes grammar, syntax, and sentiments.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              4
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">Fake Detection</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">We isolate duplicate text spans and bot reviews.</p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              5
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">Trust Score</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">We calculate an aggregated reliability score for safety.</p>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-0">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white font-display font-bold text-lg shadow-lg shadow-brand-primary/20 md:mb-6 border-4 border-white relative z-10">
+              6
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-base text-brand-text mb-1">Recommendation</h4>
+              <p class="text-brand-muted text-xs leading-relaxed">Get purchase decisions and active competitor prices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-12 sm:px-16 sm:py-20 shadow-2xl text-center space-y-6">
+        <!-- Abstract gradient shapes inside dark call to action card -->
+        <div class="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-brand-primary/20 blur-[80px]"></div>
+        <div class="absolute -left-10 -bottom-10 h-64 w-64 rounded-full bg-brand-accent/20 blur-[80px]"></div>
+
+        <h3 class="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight relative z-10">
+          Ready to verify your next online purchase?
+        </h3>
+        <p class="text-slate-350 text-xl max-w-xl mx-auto leading-relaxed relative z-10">
+          Paste product links or upload snapshots of your shopping cart to scan for anomalies instantly.
+        </p>
+        <div class="flex justify-center relative z-10 pt-4">
+          <a href="analysis.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-8 py-4 text-base font-semibold text-white shadow-lg hover:bg-brand-accent transition-all hover:scale-105">
+            Launch Live Analyzer
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-brand-border/60 bg-white py-12 text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-brand-primary to-brand-accent text-white shadow-sm">
+            <svg class="h-5 w-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-base text-brand-text">ReviewShield<span class="text-brand-primary">AI</span></span>
+        </div>
+        <p class="text-xs text-brand-muted">
+          &copy; 2026 ReviewShield AI. Designed for College Minor Project Presentation. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm">
+          <a href="about.html" class="hover:text-brand-text transition-colors">Project Info</a>
+          <a href="dashboard.html" class="hover:text-brand-text transition-colors">Admin Console</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
